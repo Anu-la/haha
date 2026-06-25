@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Lilu ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Caveat',cursive;
+}
+
+body{
+    background:linear-gradient(135deg,#ffd6e8,#ffe9f3);
+    min-height:100vh;
+    overflow-x:hidden;
+    color:#ff4f8b;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    text-align:center;
+    padding:30px;
+    max-width:700px;
+}
+
+h1{
+    font-size:4rem;
+    margin-bottom:20px;
+}
+
+.question{
+    font-size:2rem;
+    margin-bottom:20px;
+}
+
+button{
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    background:#ff75a0;
+    color:white;
+    font-size:1.4rem;
+    cursor:pointer;
+    margin:10px;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.hidden{
+    display:none;
+}
+
+.options{
+    margin:20px;
+}
+
+.options label{
+    display:block;
+    font-size:1.8rem;
+    margin:15px;
+}
+
+input[type="checkbox"]{
+    transform:scale(1.5);
+    margin-right:10px;
+}
+
+.message{
+    font-size:2rem;
+    margin-top:20px;
+}
+
+.heart{
+    position:fixed;
+    color:#ff6fa5;
+    font-size:2rem;
+    opacity:.4;
+    z-index:-1;
+}
+
+.rating-box{
+    background:white;
+    padding:25px;
+    border-radius:25px;
+    box-shadow:0 0 20px rgba(255,100,150,.2);
+    margin-top:30px;
+}
+
+.stars{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    font-size:3rem;
+    cursor:pointer;
+}
+
+.star{
+    color:#ccc;
+    transition:.3s;
+}
+
+.star.active{
+    color:gold;
+}
+
+#yay{
+    margin-top:20px;
+    font-size:3rem;
+    color:#ff4f8b;
+}
+
+.crying{
+    position:fixed;
+    font-size:2rem;
+    animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px);
+    }
+    to{
+        transform:translateY(120vh);
+    }
+}
+
+.confetti-heart{
+    position:fixed;
+    color:#ff4f8b;
+    font-size:25px;
+    pointer-events:none;
+    animation:fly 3s linear forwards;
+}
+
+@keyframes fly{
+    0%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-500px);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div id="page1">
+    <h1>Are you lilu? ❤️</h1>
+    <button onclick="yes()">Yes</button>
+    <button onclick="nope()">No</button>
+</div>
+
+<div id="page2" class="hidden">
+    <div class="question">
+        What is the best date of your life? 🥺
+    </div>
+
+    <div class="options">
+        <label><input type="checkbox" id="d1">11/02/2026</label>
+        <label><input type="checkbox" id="d2">29/10/2007</label>
+    </div>
+
+    <button onclick="checkAnswer()">Continue</button>
+
+    <div id="error" class="message"></div>
+</div>
+
+<div id="page3" class="hidden">
+    <h1>ALABUUUUUU &lt;3 ❤️</h1>
+
+    <div class="rating-box">
+        <h2>Rate my website</h2>
+
+        <div class="stars">
+            <span class="star" onclick="rate(1)">★</span>
+            <span class="star" onclick="rate(2)">★</span>
+            <span class="star" onclick="rate(3)">★</span>
+            <span class="star" onclick="rate(4)">★</span>
+            <span class="star" onclick="rate(5)">★</span>
+        </div>
+
+        <div id="yay"></div>
+    </div>
+</div>
+
+</div>
+
+<script>
+
+function nope(){
+    document.body.innerHTML=
+    "<div style='font-size:5rem;text-align:center;color:#ff4f8b;'>GET LOST 😤</div>";
+}
+
+function yes(){
+    document.getElementById("page1").classList.add("hidden");
+    document.getElementById("page2").classList.remove("hidden");
+}
+
+function checkAnswer(){
+
+    let a=document.getElementById("d1").checked;
+    let b=document.getElementById("d2").checked;
+
+    if(a && b){
+
+        document.getElementById("page2").classList.add("hidden");
+        document.getElementById("page3").classList.remove("hidden");
+
+        heartConfetti();
+
+    }else{
+        document.getElementById("error").innerHTML=
+        "?? I'm disappointed here 😒 do better!!!";
+    }
+}
+
+function heartConfetti(){
+
+    for(let i=0;i<120;i++){
+
+        let heart=document.createElement("div");
+        heart.className="confetti-heart";
+        heart.innerHTML="❤️";
+
+        if(i%2===0){
+            heart.style.left="0px";
+        }else{
+            heart.style.right="0px";
+        }
+
+        heart.style.top=(Math.random()*100)+"vh";
+        heart.style.fontSize=(15+Math.random()*25)+"px";
+
+        document.body.appendChild(heart);
+
+        let x=(Math.random()*600)-300;
+
+        heart.animate([
+            {transform:"translate(0,0)"},
+            {transform:`translate(${x}px,-600px)`}
+        ],{
+            duration:3000,
+            easing:"ease-out"
+        });
+
+        setTimeout(()=>heart.remove(),3000);
+    }
+}
+
+const stars=document.querySelectorAll(".star");
+
+function rate(n){
+
+    stars.forEach((s,index)=>{
+        if(index<n){
+            s.classList.add("active");
+        }else{
+            s.classList.remove("active");
+        }
+    });
+
+    document.querySelectorAll(".crying").forEach(e=>e.remove());
+
+    if(n===5){
+
+        document.getElementById("yay").innerHTML=
+        "YAYYYYYY!!!!!!! 🎉💖";
+
+    }else{
+
+        document.getElementById("yay").innerHTML="";
+
+        for(let i=0;i<150;i++){
+
+            let cry=document.createElement("div");
+
+            cry.className="crying";
+            cry.innerHTML="😭";
+
+            cry.style.left=Math.random()*100+"vw";
+            cry.style.animationDelay=Math.random()*5+"s";
+
+            document.body.appendChild(cry);
+        }
+    }
+}
+
+for(let i=0;i<40;i++){
+
+    let h=document.createElement("div");
+
+    h.className="heart";
+    h.innerHTML=Math.random()>0.5?"♡":"♥";
+
+    h.style.left=Math.random()*100+"vw";
+    h.style.top=Math.random()*100+"vh";
+    h.style.transform=
+    `rotate(${Math.random()*360}deg)`;
+
+    document.body.appendChild(h);
+}
+
+</script>
+
+</body>
+</html>
